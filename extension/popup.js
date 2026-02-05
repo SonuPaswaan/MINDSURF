@@ -4,6 +4,7 @@ document.getElementById("capture").addEventListener("click", async () => {
   const data = {
     url: tab.url,
     title: tab.title,
+    content:tab.content,
     timestamp: new Date().toISOString()
   };
 

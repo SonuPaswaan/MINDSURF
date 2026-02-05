@@ -1,5 +1,7 @@
 // Set your backend API URL
 const API_URL = "http://localhost:5000/log_browsing";
+// Scraper API URL
+const SCRAPER_API_URL = "http://localhost:8000/analyze_url";
 
 // Generate or get a userId
 function getUserId(callback) {
@@ -33,6 +35,16 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
       .then(res => res.json())
       .then(data => console.log("✅ Saved to backend:", data))
       .catch(err => console.error("❌ API error:", err));
+
+      // Also send URL to scraper for analysis
+      fetch(SCRAPER_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: tab.url })
+      })
+      .then(res => res.json())
+      .then(data => console.log("✅ Sent to scraper:", data))
+      .catch(err => console.error("❌ Scraper API error:", err));
     });
   }
 });
